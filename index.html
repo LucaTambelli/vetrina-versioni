@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Pagina riservata</title>
+<style>
+  /* Questa pagina la vede chiunque: niente nomi, loghi o indizi sul contenuto. */
+  :root { --fondo: #e8ebf0; --testo: #161b26; --testo-2: #4c5566; --linea: #8b95a7; --campo: #fff; --blu: #233a77; --su-blu: #fff; --errore: #a3161c; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --fondo: #12151c; --testo: #f0f2f7; --testo-2: #a9b2c3; --linea: #66718a; --campo: #1c212c; --blu: #a9bdf5; --su-blu: #12182b; --errore: #ff9d9d; } }
+  * { box-sizing: border-box; margin: 0; }
+  body { min-height: 100vh; min-height: 100dvh; display: grid; align-content: center; justify-items: center; padding: 24px 20px 14vh; font: 1.0625rem/1.5 "Segoe UI", system-ui, sans-serif; color: var(--testo); background: var(--fondo); }
+  main { width: 100%; max-width: 390px; }
+  h1 { font-size: 1.9rem; font-weight: 650; line-height: 1.15; letter-spacing: -.02em; }
+  h1 + p { margin: 8px 0 26px; color: var(--testo-2); }
+  label { display: block; }
+  label[for="password"] { margin-bottom: 6px; font-weight: 600; }
+  #password { width: 100%; height: 50px; padding: 0 14px; font: inherit; color: inherit; background: var(--campo); border: 1px solid var(--linea); border-radius: 9px; }
+  .mostra { display: flex; align-items: center; gap: 9px; width: fit-content; padding: 11px 0; color: var(--testo-2); cursor: pointer; }
+  .mostra input { width: 18px; height: 18px; accent-color: var(--blu); }
+  button { width: 100%; height: 50px; margin-top: 6px; font: inherit; font-weight: 600; color: var(--su-blu); background: var(--blu); border: 0; border-radius: 9px; cursor: pointer; }
+  button:disabled { opacity: .55; cursor: default; }
+  :focus-visible { outline: 3px solid var(--blu); outline-offset: 2px; }
+  #avviso { min-height: 3em; margin-top: 14px; color: var(--errore); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pagina riservata</h1>
+  <p>Scrivi la password che hai ricevuto.</p>
+  <form id="modulo">
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-describedby="avviso" disabled>
+    <label class="mostra"><input id="mostra" type="checkbox">Mostra la password</label>
+    <button id="apri" disabled>Apri</button>
+  </form>
+  <p id="avviso" role="alert"></p>
+  <noscript>Per aprire questa pagina serve JavaScript attivo.</noscript>
+</main>
+<script src="cifra.js"></script>
+<script src="apri.js"></script>
+</body>
+</html>

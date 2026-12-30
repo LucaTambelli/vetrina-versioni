@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Pagina riservata</title>
+<script>
+  // Chi apre un indirizzo interno senza essere entrato finisce qui: lo si riporta alla pagina della password.
+  var punto = location.pathname.indexOf("/vetrina/");
+  if (punto >= 0) location.replace(location.pathname.slice(0, punto + 1));
+</script>
+</head>
+<body><p>Pagina non trovata.</p></body>
+</html>
